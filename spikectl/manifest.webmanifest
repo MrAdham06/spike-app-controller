@@ -1,0 +1,9 @@
+{
+  "name": "SPIKE Touch Remote",
+  "short_name": "SPIKE Remote",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17112B",
+  "theme_color": "#17112B",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
