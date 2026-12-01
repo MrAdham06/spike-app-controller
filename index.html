@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17112B" />
+  <meta name="description" content="Touch joystick remote for your LEGO SPIKE Prime robot running Pybricks. Built for Chrome on Android." />
+  <title>SPIKE / Touch Remote</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="console">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="SPIKE Touch Remote home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2 5 18h9l-1 12 14-18h-10z"/></svg><span>SPIKE<span class="slash"> / </span><small>TOUCH REMOTE</small></span></a>
+      <div class="header-actions"><span class="platform">ANDROID · CHROME</span><button class="icon-button" id="settings-open" aria-label="Robot setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17112B"/><circle cx="16" cy="12" r="2" fill="#17112B"/><circle cx="10" cy="18" r="2" fill="#17112B"/></svg></button><button class="text-button" id="help-open">How to connect <span>↗</span></button></div>
+    </header>
+
+    <section class="connection-panel" aria-label="Connection status">
+      <div class="status-detail"><span class="status-light" id="status-light"></span><div><div class="eyebrow" id="status-label">HUB OFFLINE</div><p id="status-copy">Your robot is one connection away.</p></div></div>
+      <div class="connection-actions"><button class="small-button hidden" id="start-hub">Start hub</button><button class="primary-button" id="connect">Connect hub <span>↗</span></button></div>
+    </section>
+    <div class="notice hidden" id="notice" role="status" aria-live="polite"></div>
+
+    <section class="control-deck" aria-label="Robot driving controls">
+      <div class="stick-panel left-panel">
+        <div class="control-heading"><span class="number">01</span><h1>DRIVE</h1><span class="port-tag">A + B</span></div>
+        <button class="shoulder" id="turn-left" disabled><span class="keycap">L1</span><span>↶ &nbsp;90° LEFT</span></button>
+        <div class="joystick-wrap"><span class="axis-label label-top">FORWARD</span><div class="joystick" id="drive-stick" role="slider" tabindex="0" aria-label="Drive forward and reverse" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><div class="crosshair cross-h"></div><div class="crosshair cross-v"></div><div class="inner-ring"></div><div class="stick-knob"><span>↕</span></div></div><span class="axis-label label-bottom">REVERSE</span></div>
+        <div class="readout"><span>THROTTLE</span><strong id="throttle-value">0<span>%</span></strong><div class="meter"><i id="throttle-meter"></i></div></div>
+      </div>
+
+      <div class="center-panel">
+        <div class="signal-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="collector-card"><div class="eyebrow">ATTACHMENT · PORT E</div><h2>COLLECTOR</h2><div class="collector-graphic" id="collector-graphic" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="25" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6"/><path d="M40 15v17m0 16v17M15 40h17m16 0h17M23 23l12 12m10 10 12 12M57 23 45 35M35 45 23 57" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="40" r="8" fill="currentColor"/></svg></div><div class="collector-state"><span id="collector-light"></span><span id="collector-status">STANDBY</span></div><button class="collector-button" id="collector" disabled>Start collector</button><p>Maximum motor speed</p></div>
+        <button class="stop-button" id="stop" disabled><span class="stop-square"></span><span id="stop-label">STOP ALL</span></button>
+        <span class="failsafe">600 ms INPUT-LOSS FAILSAFE</span>
+      </div>
+
+      <div class="stick-panel right-panel">
+        <div class="control-heading"><span class="number">02</span><h1>STEER</h1><span class="port-tag">A + B</span></div>
+        <button class="shoulder" id="turn-right" disabled><span>90° RIGHT &nbsp;↷</span><span class="keycap">R1</span></button>
+        <div class="joystick-wrap"><span class="axis-label label-top">TURN</span><span class="axis-label label-left">L</span><div class="joystick" id="steer-stick" role="slider" tabindex="0" aria-label="Steer left and right" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><div class="crosshair cross-h"></div><div class="crosshair cross-v"></div><div class="inner-ring"></div><div class="stick-knob"><span>↔</span></div></div><span class="axis-label label-right">R</span><span class="axis-label label-bottom">LEFT / RIGHT</span></div>
+        <div class="readout"><span>STEERING</span><strong id="steering-value">0<span>%</span></strong><div class="meter"><i id="steering-meter"></i></div></div>
+      </div>
+    </section>
+    <footer class="bottom-bar"><div><span class="footer-dot"></span><span id="footer-status">CONTROLS LOCKED · CONNECT TO DRIVE</span></div><span class="geometry">Ø 123.2 mm <span>·</span> <span id="track-display">AXLE TRACK NOT SET</span></span></footer>
+    <p class="safety-note">Lift the wheels for your first test. Release either stick to center it. Keep the hub button within reach.</p>
+  </main>
+
+  <dialog id="setup-dialog"><form id="setup-form"><div class="dialog-header"><div><div class="eyebrow">BEFORE YOU DRIVE</div><h2>Robot setup</h2></div><button type="button" class="close-button" data-close aria-label="Close setup">×</button></div><p>Measure between the centers of the left and right wheels. Your 88 mm wheels use the requested 1.4 radius multiplier. No gears list.</p><label>Axle track <span>mm</span><input id="track" type="number" min="50" max="500" step="1" required placeholder="Your measurement" inputmode="numeric" /></label><div class="form-columns"><label>Drive speed <span>mm/s</span><input id="speed" type="number" min="50" max="1000" step="1" value="400" required inputmode="numeric" /></label><label>Turn rate <span>°/s</span><input id="turn" type="number" min="30" max="360" step="1" value="150" required inputmode="numeric" /></label></div><div class="direction-settings"><span class="eyebrow">REVERSE MOTOR DIRECTION IF NEEDED</span><label><input type="checkbox" id="flip-left" /> Left motor A</label><label><input type="checkbox" id="flip-right" /> Right motor B</label><label><input type="checkbox" id="flip-collector" /> Collector E</label></div><p class="inline-note">For gyro-assisted 90° turns, mount the hub flat with its default top/front orientation. L1/R1 work only with both sticks centered.</p><div class="form-error" id="setup-error" role="alert"></div><button class="primary-button full-width" type="submit">Save setup</button></form></dialog>
+
+  <dialog id="help-dialog"><div class="dialog-header"><div><div class="eyebrow">PYBRICKS · SPIKE PRIME</div><h2>Ready in four steps</h2></div><button class="close-button" data-close aria-label="Close instructions">×</button></div><ol class="steps"><li><strong>Load the hub program.</strong><p>Download the Python file below. Open <a href="https://code.pybricks.com" target="_blank" rel="noopener">Pybricks Code</a>, import it and download/run it once on your SPIKE Prime. Motors: A = left, B = right, E = collector.</p></li><li><strong>Stop, then disconnect.</strong><p>Stop the program and disconnect Pybricks Code. The hub must be idle and not connected to another app.</p></li><li><strong>Use Chrome on your tablet.</strong><p>Publish this project using the Publish button, then open its HTTPS address directly in Android Chrome—not inside an embedded preview or in-app browser. Turn on Bluetooth.</p></li><li><strong>Set up and connect.</strong><p>Enter your measured axle track in Robot setup. Tap Connect hub and select your Pybricks hub. The remote starts the downloaded program and sends your settings.</p></li></ol><a class="primary-button download-button" href="./spike_touch_remote.py" download>Download hub Python <span>↓</span></a><p class="inline-note">This is a browser remote, not an APK. BLE hardware and gyro turns still need testing on your robot. Touch controls, backgrounding, disconnecting and STOP ALL always reset the collector.</p><details><summary>Troubleshooting</summary><p>No hub? Stop its program, disconnect other apps, and try again. No ready signal? Check the correct file is downloaded and motors A/B/E are plugged in. Drive goes the wrong way? Flip the relevant motor in setup. A turn is inaccurate? Recheck axle track and hub orientation. After input loss, release the sticks and use STOP ALL before resuming.</p></details></dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
